@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            background-color: whitesmoke;
+            margin-top: 50px;
+            text-align: center;
+        }
+        button {
+            padding: 5px;
+        }
+    </style>
+</head>
+<body>
+    <input type="email" id="email" placeholder="Email"><br><br>
+    <input type="text" id="fname" placeholder="Firstname"><br><br>
+    <input type="text" id="lname" placeholder="Lastname"><br><br>
+    <input type="password" id="password" placeholder="Password"><br><br>
+    <input type="checkbox" id="updates"> <label for="updates">Email me with news and updates?</label><br><br>
+    
+    <button onclick="createAccount()">Create Account</button>
+
+    <script>
+        function createAccount() {
+            let email = document.getElementById("email").value;
+            let fname = document.getElementById("fname").value;
+            let lname = document.getElementById("lname").value;
+            let password = document.getElementById("password").value;
+            let updates = document.getElementById("updates").checked;
+
+            if(email === "" || fname === "" || lname === "" || password === ""){
+                alert("Please fill in all fields.");
+            } else {
+                alert("Account created successfully!\nWelcome, " + fname + " " + lname +
+                      (updates ? "\nYou will receive updates by email." : ""));
+            }
+        }
+    </script>
+</body>
+</html>
